@@ -16,3 +16,4 @@ describe('Auth API', () => {
       })
   })
 })
+

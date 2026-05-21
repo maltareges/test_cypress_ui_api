@@ -5,8 +5,8 @@ export const dataFactory = {
     return {
       nome: faker.person.fullName(),
       email: faker.internet.email(),
-      password: '123456',
-      administrador: 'true'
+      password: 'teste123',
+      administrador: 'false'
     }
   },
 

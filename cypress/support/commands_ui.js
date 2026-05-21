@@ -2,7 +2,7 @@ import { selectors } from './selectors'
 
 Cypress.Commands.add('loginUI', (email, password, { expectedStatus = 200 } = {})  => {
 
-  cy.intercept('POST', '**/login').as('login')
+  cy.intercept('POST', '**/login').as('loginRequest')
 
   cy.visit('/login')
 
@@ -20,9 +20,9 @@ Cypress.Commands.add('loginUI', (email, password, { expectedStatus = 200 } = {})
     .should('not.be.disabled')
     .click()
   
-  return cy.wait('@login').then(({ response }) => {
-    expect(response.statusCode).to.eq(expectedStatus)
-    return response
+    return cy.wait('@loginRequest').then(({ response }) => {      
+      expect(response).to.exist
+      expect(response.statusCode).to.eq(expectedStatus)
   })
 })
 
@@ -46,3 +46,4 @@ cy.get(selectors.product.productCard)
 
 cy.contains('Logitech').should('be.visible')
 })
+

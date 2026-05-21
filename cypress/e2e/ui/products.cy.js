@@ -1,14 +1,18 @@
-import { selectors } from '../../support/selectors'
+const devices = ['macbook-15', 'iphone-x']
+import { apiHelper } from '../../utils/apiHelper'
+import { dataFactory } from '../../utils/dataFactory'
 
-describe('UI - Products', () => {
-  beforeEach(() => {
-    cy.fixture('user').then((user) => {
-      cy.loginUI(user.email, user.password)
-    })
-  })
+devices.forEach((device) => {
+ describe(`UI - Products - ${device}`, () => {
+   beforeEach(() => {
+    cy.viewport(device)
+    const newUser = dataFactory.createUser()  
+    apiHelper.createUser(newUser)
+    cy.loginUI(newUser.email, newUser.password, {expectedStatus: 200})
+   })
 
-  it('should search and display products correctly', () => {
-    cy.searchProduct()
-  })
-  
+   it('should search and display products correctly', () => {
+     cy.searchProduct()
+   })
+ })
 })
