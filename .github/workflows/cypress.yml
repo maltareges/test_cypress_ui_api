@@ -1,0 +1,47 @@
+name: Cypress Automation Tests
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run UI Tests
+        run: npm run cy:ui
+
+      - name: Run API Tests
+        run: npm run cy:api
+
+      - name: Merge Mochawesome Reports
+        run: npx mochawesome-merge mochawesome-report/*.json > report.json
+
+      - name: Generate HTML Report
+        run: npx marge report.json --reportDir mochawesome-report
+
+      - name: Upload Reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-report
+          path: mochawesome-report

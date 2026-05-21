@@ -1,0 +1,6 @@
+{
+    "email": "testecypress@qa.com",
+    "password": "teste123",
+    "invalid_email": "xxxx@qa.com",
+    "invalid_password": "teste123"
+}
